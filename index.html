@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen sobre AJAX y su funcionamiento</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        h1 {
+            color: #007bff;
+            font-size: 2.2em;
+            margin: 0;
+        }
+        h2 {
+            color: #555;
+            border-left: 5px solid #007bff;
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .meta-info {
+            font-size: 0.9em;
+            color: #777;
+            margin-top: 10px;
+        }
+        .meta-info span {
+            display: inline-block;
+            margin-right: 15px;
+        }
+        ul, ol {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        /* Estilos para el bloque de código */
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        code {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Resumen sobre AJAX y su funcionamiento</h1>
+        <div class="meta-info">
+            <span>Nombre: **Jeyson Santos**</span>
+            <span>Matrícula: **100328659**</span>
+        </div>
+    </header>
+
+    <section>
+        <h2>Introducción</h2>
+        <p>
+            **AJAX (Asynchronous JavaScript and XML)** es una técnica de desarrollo web que permite a las aplicaciones enviar y recibir información del servidor de manera asíncrona, sin necesidad de recargar toda la página.
+        </p>
+        <p>
+            En otras palabras, **AJAX mejora la experiencia del usuario** al actualizar solo partes específicas del contenido, haciendo que las páginas web sean más rápidas, dinámicas e interactivas.
+        </p>
+        <p>
+            El término AJAX no se refiere a un lenguaje de programación en sí, sino a una combinación de tecnologías que trabajan juntas:
+            <ul>
+                <li>**HTML y CSS:** para estructurar y dar estilo al contenido.</li>
+                <li>**JavaScript:** para manejar los eventos del usuario y ejecutar las solicitudes.</li>
+                <li>**XMLHttpRequest (XHR) o Fetch API:** para comunicarse con el servidor sin recargar la página.</li>
+                <li>**JSON o XML:** para intercambiar los datos entre el cliente y el servidor.</li>
+            </ul>
+        </p>
+        <p>
+            El funcionamiento básico de AJAX se basa en realizar una solicitud desde el navegador hacia el servidor, recibir una respuesta y actualizar una parte del documento HTML dinámicamente. Este proceso ocurre en segundo plano, lo que permite que el usuario siga interactuando con la página mientras los datos se cargan.
+        </p>
+    </section>
+
+    <section>
+        <h2>Ventajas principales de AJAX</h2>
+        <ul>
+            <li>**Mayor velocidad:** solo se actualizan las partes necesarias de la página.</li>
+            <li>**Interactividad mejorada:** permite crear interfaces de usuario más fluidas y reactivas.</li>
+            <li>**Ahorro de ancho de banda:** se envía y recibe menos información.</li>
+            <li>**Experiencia similar a las aplicaciones de escritorio:** gracias a la actualización dinámica del contenido.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Usos comunes del AJAX</h2>
+        <ol>
+            <li>**Carga dinámica de contenido:** como comentarios o publicaciones nuevas sin recargar la página.</li>
+            <li>**Autocompletado de formularios:** usado por buscadores o formularios de registro.</li>
+            <li>**Validación de datos en tiempo real:** por ejemplo, verificar si un nombre de usuario ya existe.</li>
+            <li>**Actualización de información:** como resultados de encuestas o tablas de datos en vivo.</li>
+            <li>**Aplicaciones de una sola página (SPA):** frameworks como React, Vue o Angular usan AJAX para interactuar con APIs.</li>
+        </ol>
+    </section>
+
+    <section>
+        <h2>Ejemplo de funcionamiento de AJAX (usando JavaScript con Fetch)</h2>
+        <pre><code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;title&gt;Ejemplo AJAX&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;Buscar Usuario&lt;/h2&gt;
+&lt;input type="text" id="usuario" placeholder="Escriba un nombre"&gt;
+&lt;button onclick="buscarUsuario ()"&gt;Buscar&lt;/button&gt;
+&lt;p id="resultado"&gt;&lt;/p&gt;
+&lt;script&gt;
+function buscarUsuario() {
+    const nombre =
+    document.getElementById("usuario").value;
+    
+    // Realiza la petición asíncrona usando la API Fetch
+    fetch (`https://api.example.com/usuarios?nombre=${nombre}`)
+    .then(response =&gt; response.json())
+    .then (data =&gt; {
+        // Actualiza el DOM con los datos del servidor
+        document.getElementById("resultado").innerText =
+        `Usuario encontrado: ${data.nombre} (${data.email})`;
+    })
+    .catch(error =&gt; {
+        // Maneja el error si la solicitud falla
+        document.getElementById("resultado").innerText =
+        "No se encontró el usuario.";
+    });
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </code></pre>
+        <p>
+            En este ejemplo, el usuario introduce un nombre y al hacer clic en el botón, JavaScript realiza una petición asíncrona al servidor mediante **Fetch**. Si el servidor devuelve datos válidos, el resultado se muestra en pantalla sin necesidad de recargar la página. Esto demuestra la esencia de AJAX: comunicación en segundo plano con el servidor y actualización dinámica del contenido.
+        </p>
+    </section>
+
+    <section>
+        <h2>Conclusión</h2>
+        <p>
+            AJAX es una herramienta fundamental en el desarrollo web moderno, ya que permite mejorar notablemente la velocidad, la interactividad y la usabilidad de las aplicaciones. Gracias a su capacidad para trabajar con datos de manera asíncrona, se ha convertido en la base de muchas aplicaciones web dinámicas y servicios en línea, proporcionando una experiencia de usuario más ágil y eficiente.
+        </p>
+    </section>
+</div>
+
+</body>
+</html>
